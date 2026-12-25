@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Online Shopping</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">ShopEase</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#products">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+
+            
+            <button class="btn cart-btn ms-lg-3 mt-2 mt-lg-0"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#cartPanel">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+
+            <button class="btn btn-outline-light ms-lg-2 mt-2 mt-lg-0"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#wishlistModal">
+                ♡ Wishlist (<span id="wishlistCount">0</span>)
+            </button>
+
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>Discover Your Style</h1>
+                <p>
+                    Explore amazing products at affordable prices.
+                    Shop your favourite products with ShopEase.
+                </p>
+                <a href="#products" class="btn shop-btn">
+                    Shop Now
+                </a>
+            </div>
+
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+                    alt="Shopping store"
+                    class="hero-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="container section-padding" id="categories">
+    <h2 class="section-title">Shop By Category</h2>
+
+    <div class="row g-3 text-center">
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card active" data-category="All">
+                <span class="category-icon">🛍️</span>
+                <h6>All Products</h6>
+            </button>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card" data-category="Fashion">
+                <span class="category-icon">👗</span>
+                <h6>Fashion</h6>
+            </button>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card" data-category="Electronics">
+                <span class="category-icon">📱</span>
+                <h6>Electronics</h6>
+            </button>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card" data-category="Home">
+                <span class="category-icon">🏠</span>
+                <h6>Home & Kitchen</h6>
+            </button>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card" data-category="Beauty">
+                <span class="category-icon">💄</span>
+                <h6>Beauty</h6>
+            </button>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <button class="category-card" data-category="Footwear">
+                <span class="category-icon">👟</span>
+                <h6>Footwear</h6>
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Products -->
+<section class="products-section section-padding" id="products">
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+
+
+<!-- Search and Filters -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+        <input type="text"
+               id="searchInput"
+               class="form-control"
+               placeholder="Search products...">
+    </div>
+
+    <div class="col-md-3">
+        <select id="priceFilter" class="form-select">
+            <option value="all">All Prices</option>
+            <option value="1000">Under ₹1,000</option>
+            <option value="2000">Under ₹2,000</option>
+            <option value="3000">Under ₹3,000</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-outline-dark w-100"
+                id="resetFilters">
+            Reset Filters
+        </button>
+    </div>
+
+</div>
+
+<p id="resultCount" class="text-muted mb-3"></p>
+
+
+<!-- Product Listing -->
+<div class="row g-4" id="productList">
+
+    <!-- Product 1 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Fashion"
+         data-name="Classic T-Shirt"
+         data-price="799">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+                 alt="Classic T-Shirt">
+            <div class="product-info">
+                <span class="product-category">Fashion</span>
+                <h5>Classic T-Shirt</h5>
+                <p class="price">₹799</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="1" data-name="Classic T-Shirt"
+                            data-price="799"
+                            data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="1"
+                            aria-label="Add Classic T-Shirt to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Classic T-Shirt" data-price="799"
+                        data-category="Fashion"
+                        data-description="Comfortable everyday cotton T-shirt.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Electronics"
+         data-name="Wireless Headphones"
+         data-price="1999">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+                 alt="Wireless Headphones">
+            <div class="product-info">
+                <span class="product-category">Electronics</span>
+                <h5>Wireless Headphones</h5>
+                <p class="price">₹1,999</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="2" data-name="Wireless Headphones"
+                            data-price="1999"
+                            data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="2"
+                            aria-label="Add Wireless Headphones to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Wireless Headphones" data-price="1999"
+                        data-category="Electronics"
+                        data-description="Wireless headphones for music and calls.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Home"
+         data-name="Decorative Table Lamp"
+         data-price="1299">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"
+                 alt="Decorative Table Lamp">
+            <div class="product-info">
+                <span class="product-category">Home & Kitchen</span>
+                <h5>Decorative Table Lamp</h5>
+                <p class="price">₹1,299</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="3" data-name="Decorative Table Lamp"
+                            data-price="1299"
+                            data-image="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="3"
+                            aria-label="Add Decorative Table Lamp to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Decorative Table Lamp" data-price="1299"
+                        data-category="Home"
+                        data-description="A stylish lamp for your home decor.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Beauty"
+         data-name="Skincare Gift Set"
+         data-price="999">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+                 alt="Skincare Gift Set">
+            <div class="product-info">
+                <span class="product-category">Beauty</span>
+                <h5>Skincare Gift Set</h5>
+                <p class="price">₹999</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="4" data-name="Skincare Gift Set"
+                            data-price="999"
+                            data-image="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="4"
+                            aria-label="Add Skincare Gift Set to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Skincare Gift Set" data-price="999"
+                        data-category="Beauty"
+                        data-description="A simple skincare gift set for daily care.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Footwear"
+         data-name="Sport Sneakers"
+         data-price="2499">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                 alt="Sport Sneakers">
+            <div class="product-info">
+                <span class="product-category">Footwear</span>
+                <h5>Sport Sneakers</h5>
+                <p class="price">₹2,499</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="5" data-name="Sport Sneakers"
+                            data-price="2499"
+                            data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="5"
+                            aria-label="Add Sport Sneakers to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Sport Sneakers" data-price="2499"
+                        data-category="Footwear"
+                        data-description="Comfortable sneakers for everyday use.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="col-12 col-sm-6 col-lg-4 product-item"
+         data-category="Fashion"
+         data-name="Premium Handbag"
+         data-price="1899">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                 alt="Premium Handbag">
+            <div class="product-info">
+                <span class="product-category">Fashion</span>
+                <h5>Premium Handbag</h5>
+                <p class="price">₹1,899</p>
+                <div class="d-flex gap-2">
+                    <button class="btn add-btn flex-grow-1"
+                            data-id="6" data-name="Premium Handbag"
+                            data-price="1899"
+                            data-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600">
+                        Add to Cart
+                    </button>
+                    <button class="btn wishlist-btn" data-id="6"
+                            aria-label="Add Premium Handbag to wishlist">♡</button>
+                </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 details-btn"
+                        data-name="Premium Handbag" data-price="1899"
+                        data-category="Fashion"
+                        data-description="A stylish handbag for everyday occasions.">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<p id="noProducts" class="text-center text-muted mt-4" hidden>
+    No products found. Try another search or category.
+</p>
+
+
+<!-- Newsletter -->
+<section class="container section-padding" id="contact">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="container section-padding" id="contact">
+    <div class="newsletter">
+        <h2>Stay Updated!</h2>
+        <p>Subscribe to receive our latest offers and updates.</p>
+
+        <form id="newsletterForm">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input
+                        type="email"
+                        id="email"
+                        class="form-control"
+                        placeholder="Enter your email address">
+
+                    <button type="submit" class="btn subscribe-btn mt-3">
+                        Subscribe
+                    </button>
+
+                    <p id="formMessage" class="mt-3"></p>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+<!-- Shopping Cart Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">My Shopping Cart</h5>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <div id="cartItems"></div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between">
+            <h5>Total:</h5>
+            <h5 id="cartTotal">₹0</h5>
+        </div>
+
+        <button class="btn checkout-btn w-100 mt-3"
+                id="checkoutBtn">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+
+<!-- Product Details Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalProductName">
+                    Product Details
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p><strong>Category:</strong>
+                    <span id="modalCategory"></span>
+                </p>
+                <p><strong>Price:</strong>
+                    ₹<span id="modalPrice"></span>
+                </p>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wishlist Modal -->
+<div class="modal fade" id="wishlistModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">My Wishlist</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="wishlistItems">
+                Your wishlist is empty.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
